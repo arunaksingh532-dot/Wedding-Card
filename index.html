@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Wedding Invitation</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Noto+Serif+Devanagari:wght@600&display=swap">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+</head>
+
+<body class="lock">
+    <!-- <svg hidden aria-hidden="true">
+        <symbol id="i-heart" viewBox="0 0 24 24">
+            <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24">
+            <path
+                d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z" />
+        </symbol>
+        <symbol id="i-clk" viewBox="0 0 24 24">
+            <path
+                d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+            <path
+                d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+        </symbol>
+        <symbol id="i-dia" viewBox="0 0 24 24">
+            <path d="M12 2l9 10-9 10-9-10z" />
+        </symbol>
+    </svg> -->
+
+    <button id="theme-btn" aria-label="Toggle theme">◐</button>
+
+    <div id="intro" role="dialog" aria-label="Wedding invitation">
+        <div class="door left"></div>
+        <div class="door right"></div>
+        <div class="intro-card">
+            <p class="cap">You’re invited</p>
+            <p class="script-lg" data-bind="coupleAmp"></p>
+            <p class="cap" data-bind="dateDisplay"></p>
+            <button id="open-btn">
+                <svg class="heart" aria-hidden="true">
+                    <use href="#i-heart" />
+                </svg>
+                <span class="cap">Tap to open</span>
+            </button>
+        </div>
+    </div>
+
+    <header class="hero">
+        <div class="toran" aria-hidden="true"></div>
+        <div class="col">
+            <p class="shloka" lang="sa" data-bind="shloka"></p>
+            <div class="glass">
+                <div class="mono" data-bind="heroMono" aria-hidden="true"></div>
+                <p class="cap">The wedding of</p>
+                <h1>
+                    <span class="grad-name" data-bind="groom"></span>
+                    <svg class="heart" aria-hidden="true">
+                        <use href="#i-heart" />
+                    </svg>
+                    <span class="grad-name" data-bind="bride"></span>
+                </h1>
+                <hr class="gold-line">
+                <p class="cap" data-bind="dateDisplay"></p>
+            </div>
+            <p class="cap">Scroll to explore</p>
+            <a class="chev" href="#couple" aria-label="Scroll to explore">⌄</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="sec" id="couple">
+            <div class="col">
+                <p class="script">Meet the Couple</p>
+                <h2>The Bride &amp; The Groom</h2>
+                <p class="sub">Two families, two hearts and one beautiful beginning. We can’t wait to celebrate with
+                    you.</p>
+                <p class="sub" data-bind="inviteLine"></p>
+                <div id="couple-cards"></div>
+            </div>
+        </section>
+
+        <p class="banner-script">Two Hearts, One Journey, Forever Together</p>
+
+        <section class="sec">
+            <div class="col">
+                <p class="script">A Little Surprise</p>
+                <h2>Save the Date</h2>
+                <p class="sub">Scratch the golden card below to uncover the day our forever begins.</p>
+                <div class="scratch" id="scratch">
+                    <div class="reveal">
+                        <p class="cap">Save the date</p>
+                        <b data-bind="dateDisplay"></b>
+                        <p data-bind="venue"></p>
+                    </div>
+                    <canvas aria-label="Scratch card"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec">
+            <div class="col">
+                <p class="script">Celebrations</p>
+                <h2>Wedding Functions</h2>
+                <p class="sub">A celebration of love, music, colours and blessings.</p>
+            </div>
+            <div class="events" id="events"></div>
+        </section>
+
+        <section class="sec dark">
+            <div class="col">
+                <p class="script">Counting Down</p>
+                <h2>Until We Say “I Do”</h2>
+                <div class="tiles" id="countdown" role="timer" aria-label="Countdown to the wedding"></div>
+                <p data-bind="dateAndVenue"></p>
+            </div>
+        </section>
+        <!-- <section class="sec" id="album">
+            <div class="col">
+                <p class="script">Moments</p>
+                <h2>Our Photo Album</h2>
+                <p class="sub">A few frames from the little celebrations that brought us here.</p>
+                <div class="gallery" id="gallery"></div>
+            </div>
+        </section> -->
+    </main>
+</body>
+
+</html>
